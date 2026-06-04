@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "codex",
+  "title": "Codex",
+  "description": "Start, resume, and ask Codex from Vicinae",
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "author": "vicinae-codex-contributors",
+  "contributors": [],
+  "pastContributors": [],
+  "icon": "codex.svg",
+  "commands": [
+    {
+      "name": "start-session",
+      "title": "Start Codex Session",
+      "subtitle": "Open a new interactive Codex session",
+      "description": "Start Codex in a terminal with an optional prompt and working directory",
+      "mode": "view"
+    },
+    {
+      "name": "ask-codex",
+      "title": "Search with Codex",
+      "subtitle": "Get a one-off web answer in Vicinae",
+      "description": "Run an ephemeral sandboxed Codex web-search prompt and show the result without opening a terminal",
+      "mode": "view"
+    },
+    {
+      "name": "resume-sessions",
+      "title": "Resume Codex Session",
+      "subtitle": "Pick from saved Codex sessions",
+      "description": "Browse saved Codex sessions and resume or fork one in a terminal",
+      "mode": "view"
+    },
+    {
+      "name": "resume-last-session",
+      "title": "Resume Last Codex Session",
+      "subtitle": "Continue the most recent Codex session",
+      "description": "Resume the latest Codex session directly in a terminal",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "codexPath",
+      "title": "Codex Executable",
+      "description": "Path or command used to start Codex",
+      "type": "textfield",
+      "default": "codex",
+      "required": true
+    },
+    {
+      "name": "sessionsDirectory",
+      "title": "Sessions Directory",
+      "description": "Directory containing Codex JSONL session files",
+      "type": "directory",
+      "default": "~/.codex/sessions",
+      "required": true
+    },
+    {
+      "name": "defaultWorkingDirectory",
+      "title": "Default Working Directory",
+      "description": "Directory used when starting a new Codex session",
+      "type": "directory",
+      "default": "~",
+      "required": true
+    }
+  ],
+  "scripts": {
+    "build": "vici build",
+    "dev": "vici develop",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vicinae/api": "^0.21.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
